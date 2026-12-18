@@ -1,0 +1,12 @@
+gpufan is a small GPU fan control daemon for AMD GPUs on FreeBSD.
+
+It receives GPU temperature/load/power telemetry from gpuagent over UDP and
+controls a PWM fan (via a configured shell command) using a PID-like control
+loop with smoothing, anti-windup, rate limiting, and fail-safe behavior.
+
+Components:
+- gpufan: fan control daemon (UDP listener + UNIX status socket)
+- gpuagent: AMDGPU telemetry agent using libdrm_amdgpu via FFI::Platypus
+- getfan: CLI client for reading gpufan status from the UNIX socket
+DESC
+

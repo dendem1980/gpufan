@@ -1,0 +1,6 @@
+sbin/gpufan
+sbin/getfan
+sbin/gpuagent
+@sample etc/gpufan.cfg.sample
+PLIST
+

@@ -1,0 +1,41 @@
+# /usr/local/etc/gpufan.cfg
+[network]
+socket_path = /var/run/gpufan.sock
+port = 9999
+
+[vm]
+check_vm = NO
+name = "rocky10"
+
+[fan]
+sensor_path = "/usr/local/sbin/bsdsensors"
+fan_name = "SYSFAN"
+fail_percent = 70
+vm_stop_percent = 15
+polling_interval = 1.0
+target_temp = 50
+# --- High-Temp / High-Power Override ---
+high_power_enter   = 80
+high_temp_enter    = 55
+high_temp_exit     = 53
+emergency_temp     = 80
+high_enter_samples = 1
+
+# --- Zero RPM Mode Limits ---
+zero_rpm_temp_trigger = 30  # Обороты 0, если температура ниже этого значения
+zero_rpm_pwr_trigger = 15   # Обороты 0, если мощность ниже этого значения
+
+# --- Method Toggles ---
+use_feedforward = YES
+use_gain_scheduling = YES
+
+# --- Static/Fallback PID ---
+kp_static = 4.0
+ki_static = 0.1
+kd_static = 1.0
+
+# --- Gain Scheduling Matrix ---
+[gains]
+point_low  = 50  = 6.0, 0.4, 12.0
+point_mid  = 150 = 4.0, 0.3, 8.0
+point_high = 250 = 2.0, 0.2, 4.0

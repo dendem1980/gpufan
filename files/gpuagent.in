@@ -1,0 +1,46 @@
+#!/bin/sh
+
+# PROVIDE: gpuagent
+# REQUIRE: DAEMON
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable gpuagent:
+#
+# gpuagent_enable (bool):	Set to YES to enable gpuagent.
+#				Default: NO
+# gpuagent_dest (str):		Destination host for gpufan.
+#				Default: 127.0.0.1
+# gpuagent_port (int):		Destination port for gpufan.
+#				Default: 9999
+# gpuagent_interval (int):	Sensor poll interval in ms.
+#				Default: 1000
+# gpuagent_flags (str):		Extra flags for gpuagent.
+#				Default: ""
+# gpuagent_pidfile (str):	PID file path.
+#				Default: /var/run/gpuagent.pid
+# gpuagent_logfile (str):	Log file path.
+#				Default: /var/log/gpuagent.log
+
+. /etc/rc.subr
+
+name="gpuagent"
+rcvar="gpuagent_enable"
+
+load_rc_config $name
+
+: ${gpuagent_enable:="NO"}
+: ${gpuagent_dest:="127.0.0.1"}
+: ${gpuagent_port:="9999"}
+: ${gpuagent_interval:="1000"}
+: ${gpuagent_flags:=""}
+: ${gpuagent_pidfile:="/var/run/gpuagent.pid"}
+: ${gpuagent_logfile:="/var/log/gpuagent.log"}
+
+command="/usr/sbin/daemon"
+command_args="-p ${gpuagent_pidfile} -o ${gpuagent_logfile} %%PREFIX%%/sbin/gpuagent -i ${gpuagent_interval} -h ${gpuagent_dest} -p ${gpuagent_port} ${gpuagent_flags}"
+pidfile="${gpuagent_pidfile}"
+procname="%%PREFIX%%/sbin/gpuagent"
+
+run_rc_command "$1"
+RC
+

@@ -1,0 +1,37 @@
+#!/bin/sh
+
+# PROVIDE: gpufan
+# REQUIRE: DAEMON
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable gpufan:
+#
+# gpufan_enable (bool):	Set to YES to enable gpufan.
+#			Default: NO
+# gpufan_config (str):	Path to config file.
+#			Default: %%PREFIX%%/etc/gpufan.cfg
+# gpufan_pidfile (str):	PID file path.
+#			Default: /var/run/gpufan.pid
+# gpufan_logfile (str):	Log file path.
+#			Default: /var/log/gpufan.log
+
+. /etc/rc.subr
+
+name="gpufan"
+rcvar="gpufan_enable"
+
+load_rc_config $name
+
+: ${gpufan_enable:="NO"}
+: ${gpufan_config:="%%PREFIX%%/etc/gpufan.cfg"}
+: ${gpufan_pidfile:="/var/run/gpufan.pid"}
+: ${gpufan_logfile:="/var/log/gpufan.log"}
+
+command="/usr/sbin/daemon"
+command_args="-p ${gpufan_pidfile} -o ${gpufan_logfile} %%PREFIX%%/sbin/gpufan"
+pidfile="${gpufan_pidfile}"
+required_files="${gpufan_config}"
+
+run_rc_command "$1"
+RC
+
